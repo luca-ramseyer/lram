@@ -55,7 +55,7 @@ Type, space, focus and voice           Admin           | Document rows
 
 **Review.** A dashboard would suggest live data the portfolio cannot substantiate. An equal grid would give the strongest public project the same weight as a minor mention. Raml KQL gets one large, labelled example. The hero links there directly. The later stops use different proportions, with the workshop and piano before a compact CV. A public gallery on Pages would conflict with its direct-link workflow.
 
-The first visual trial used a monochrome engraving. Luca’s direction called for original, theme-aware scenes. The final drawings use SVG paths, a train for scale and broken reflections on the lake. The Aare closes the page. The two interactive details are the system-driven change of light and the user-played keyboard. There is no sound on load.
+The first visual trial used a monochrome engraving. Luca’s direction called for original, theme-aware scenes. The final drawings use SVG paths, a train for scale and broken reflections on the lake. The page closes with two swimmers on the Aare at Münsingen. The guide also retains the Bern city view. The two interactive details are the system-driven change of light and the user-played keyboard. There is no sound on load.
 
 **Visual iterations.** Checked both themes at all three widths. Refined the train and bridge, spacing around the introductory links and the contrast of the query paths. Changed the SOC detail to an illustrated incident folder. Reviewed the folded and full-page views again. Print removes the large scenes and keyboard and fits the CV on two A4 pages in Chromium.
 
@@ -66,15 +66,17 @@ The original line numbers refer to the starting revisions. [Web Interface Guidel
 | Area | Visual audit | Interface audit and resolution |
 | --- | --- | --- |
 | Portfolio · `c62575f` | `site/index.html:131` added a sequence to unrelated sections. `site/styles.css:192` repeated the same raised panel. The new hierarchy starts with a named project and a diagram. | `site/index.html:11` loaded remote fonts and `site/styles.css:639` relied on reveals. Fonts now load locally. The opening image has dimensions and high priority at `site/index.html:111`. Focus and motion rules are in `site/base.css:31` and `:111`. |
-| Guide · `f9a8f8e` | `style-guide.html:93` and `:160` used tracked capitals and a repeated entrance effect. The guide now demonstrates sentence case, measured spacing and theme-aware scenes. | The generated sheet and examples use the same tokens. The control guidance at `style-guide.html:162` covers target size, errors and keyboard focus. |
+| Guide · `f9a8f8e` | `style-guide.html:93` and `:160` used tracked capitals and a repeated entrance effect. The guide now demonstrates sentence case, measured spacing and theme-aware scenes. | The generated sheet and examples use the same tokens. The control guidance at `style-guide.html:163` covers target size, errors and keyboard focus. |
 | Pages · `3e27f24` | `app/admin/page.tsx:35` grouped document details and actions too closely. The new rows separate metadata, visibility and destructive actions. | `app/layout.tsx:24` used remote fonts. `app/admin/login/page.tsx:14–15` forced focus and left the error unassociated. The field now has an explicit label, invalid state and linked message at `app/admin/login/page.tsx:13–27`. |
+
+**Personal details.** The workbench and piano at `site/index.html:169–178` use Luca’s own estimates for how long he has printed and played. The second workshop paragraph names his first and current printers. The artist and product names stay together on narrow screens. At `site/index.html:245–248`, a caption pairs the swimming memory with the illustrated river. The print stylesheet omits the figure and keeps the email address. The landscape is an impression of the river, with the landmarks named in the caption.
 
 ## Verification
 
 - All 36 page, width and theme combinations had zero violations in axe-core 4.14.1 with WCAG A and AA tags through 2.2 and best practices. Axe requested human review of the piano labels. Each white key’s visible letter occurs in its spoken note name. No automatic scanner can certify every WCAG criterion.
 - Verified working skip links, visible keyboard focus, reduced motion, local fonts, intact anchors and no external requests or page errors. Additional reflow checks at 320, 360, 412, 744, 820 and 1024px found no horizontal overflow.
 - Contrast against paper, surface and well measured at least 4.86 to 1 for text roles and 3.58 to 1 for control outlines. Ink on paper measured 16.39 to 1 by day and 16.58 to 1 at night.
-- The fully loaded portfolio loaded 189,654 decoded bytes excluding font resources in the local run. The full static directory contains 256,392 bytes, excluding the fonts directory. The site has no build step or third-party runtime code.
+- The portfolio loaded 192,720 decoded bytes in the local run, excluding fonts. The full static directory contains 259,458 bytes without the fonts directory. The site has no build step or third-party runtime code.
 - Compared title, meta description, social titles and descriptions, canonical, robots rules, sitemap and parsed JSON-LD with [lram PR 10](https://github.com/luca-ramseyer/lram/pull/10). The existing inbound section links still resolve. The Wrangler configuration is unchanged.
 - Regenerating the brand from `tokens.json` leaves a clean diff. Shared CSS, fonts and illustrations match across the consumers. [Brand PR 1](https://github.com/luca-ramseyer/brand/pull/1) predates the v3.0 base. This v3.1 proposal supersedes it and keeps its mobile, dark mode and grotesk type goals.
 - Pages passed all nine tests, TypeScript, Next’s Core Web Vitals and TypeScript ESLint rules with zero warnings, and a production build. There are no package scripts for lint or type checking, so those tools ran directly. No project dependencies changed.
@@ -106,9 +108,6 @@ The optional [piano check](check-piano.mjs) ran in a temporary directory with pu
 ## TODO(Luca)
 
 - Keep **Lram Health**, as on the existing site, or restore the earlier spelling **Raml Health**?
-- Which pieces or composers do you enjoy, how long have you played, and would you describe your level?
-- Which printer do you use, how long have you been making parts, and is there a print worth showing?
-- Is there a favourite Alpine route or stretch of the Aare to name?
 - Is there a public link or one-sentence description to add for inc-tool or Lram Cockpit?
 
 <details>
