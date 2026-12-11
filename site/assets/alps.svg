@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680">
+  <title>Alpine lake with a red train in the Bernese Oberland</title>
+  <style>
+    .sun{fill:#ffc487}.sky{fill:#ffead0}.cloud{fill:#f2dec3}.air{fill:#c4d6da}
+    .snow{fill:#fffcf4}.light{fill:#ffdcad}.ice{fill:#99b6cb}.rock{fill:#425f78}.slate{fill:#697f96}
+    .far{fill:#719599}.fir{fill:#357478}.pine{fill:#163f45}.bank{fill:#91b590}
+    .deep{fill:#216777}.water{fill:#52aeaf}.wave{fill:#9bd5c9}.foam{fill:#e3f4dc}
+    .roof{fill:#b74935}.rail{fill:#b4a694}.arch{fill:#786e64}.lamp{fill:#fff2cb}.train{fill:#d32933}
+    .night{display:none}
+    @media(prefers-color-scheme:dark){
+      .day{display:none}.night{display:inline}
+      .sky{fill:#293a4c}.cloud{fill:#354960}.air{fill:#384d69}
+      .snow{fill:#d4e5f2}.light{fill:#99b8d7}.ice{fill:#59789f}.rock{fill:#283c58}.slate{fill:#405b80}
+      .far{fill:#345873}.fir{fill:#214254}.pine{fill:#0d2632}.bank{fill:#416772}
+      .deep{fill:#122e41}.water{fill:#275775}.wave{fill:#4d829c}.foam{fill:#abd6e9}
+      .roof{fill:#783f42}.rail{fill:#52677c}.arch{fill:#293c53}.lamp{fill:#ffcb7c}.train{fill:#ee5553}
+    }
+  </style>
+  <defs>
+    <path id="fir" d="M0 0-4 19-2 18-8 33-4 31-12 48-7 46-15 63-10 61-18 78-3 74-2 86H2L3 74 17 78 9 60 14 63 6 45 11 48 4 30 8 33 2 17 4 19Z"/>
+    <g id="wood">
+      <use href="#fir" transform="translate(0 16) scale(.8)"/><use href="#fir" x="16"/>
+      <use href="#fir" transform="translate(34 25) scale(.7)"/><use href="#fir" transform="translate(47 12) scale(.91)"/>
+      <use href="#fir" transform="translate(64 28) scale(.65)"/><use href="#fir" transform="translate(77 6) scale(.97)"/>
+    </g>
+    <g id="star" fill="#d4e5f2"><path d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/><circle cx="43" cy="15" r="1.7"/><circle cx="-36" cy="20" r="1.2"/><circle cx="70" cy="-42" r="1.5"/><circle cx="-20" cy="-26" r="1.5"/></g>
+    <g id="home">
+      <path class="snow" d="M0 0V-19L13-31 26-19V0Z"/>
+      <path class="rail" d="M26-19H50V0H26Z"/>
+      <path class="roof" d="M-4-17 12-33H39L54-17H25L12-28 1-17Z"/>
+      <path class="pine" d="M5-15h5v6H5zm11 0h5v6h-5zm14 0h16v5H30zM10-6h6v6h-6z"/>
+      <path class="lamp" d="M6-14h3v4H6zm25 0h5v3h-5zm9 0h5v3h-5z"/>
+    </g>
+    <g id="bridge">
+      <path class="arch" d="M0 0H78V65H0Z"/>
+      <path class="pine" d="M12 65V48a29 29 0 0 1 58 0v17Z"/>
+      <path class="rail" d="M0 0H78V65H66V43a29 29 0 0 0-58 0v22H0Z"/>
+      <path class="arch" d="M3 13h13v2H3zm56-6h16v2H59zm11 40h7v2h-7z"/>
+    </g>
+    <g id="coach">
+      <rect width="88" height="24" rx="3" class="train"/>
+      <path class="snow" d="M1 4H87V15H1Z"/>
+      <path class="pine" d="M6 5h12v9H6zm16 0h12v9H22zm16 0h12v9H38zm16 0h12v9H54zm16 0h12v9H70zM7 24H80V27H7Z"/>
+      <path class="night lamp" d="M7 6h10v7H7zm32 0h10v7H39zm32 0h10v7H71z"/>
+    </g>
+    <g id="ripples"><path d="M0 0h84l-14 3H8zm71 12h66l-8 2H83zM19 19h37l-8 2H8ZM-7 9h20v2H-12Z"/></g>
+  </defs>
+  <!-- Low sun, then moon and stars. The sky around the scene is the page itself. -->
+  <g class="day">
+    <circle cx="688" cy="163" r="109" class="sky"/>
+    <circle cx="688" cy="163" r="85" class="sun"/>
+    <path class="cloud" d="M75 217h62q16-14 31-11 22-35 64-11 23-3 35 14h46l35 8zm63-47h72l-24 4H94zm605-31 58-6q32-30 52-5l35 1 40 10zm61 19h103l-39 4h-96z"/>
+    <path class="snow" d="M580 174h122l-27 5H568zM704 146h100v5H681Z"/>
+    <path d="M286 128q11-2 18 6 5-13 22-16-16 7-21 22-9-9-19-12zm58-30q8 0 12 4 5-9 15-10-10 5-14 15-4-7-13-9z" class="rock"/>
+  </g>
+  <g class="night">
+    <circle cx="688" cy="150" r="89" fill="#26364a"/><circle cx="688" cy="150" r="66" fill="#334864"/>
+    <circle cx="688" cy="150" r="46" fill="#fff2cb"/>
+    <use href="#star" x="128" y="202"/><use href="#star" x="244" y="122"/><use href="#star" x="382" y="64"/>
+    <use href="#star" x="785" y="58"/><use href="#star" x="875" y="168"/><use href="#star" x="568" y="94"/>
+    <path d="m282 81 72-32-66 33z" class="snow"/>
+  </g>
+  <!-- Distant cols and the snow faces of the main range -->
+  <path class="air" d="m46 353 72-46 23 8 60-53 41 9 54-36 50 12 85 39 145-67 61 34 40-30 66 39 37-33 20 9 46-35 24 22 22-9 37 50 59 24-9 145-902 3z"/>
+  <path class="snow" d="m121 324 79-62 42 9 54-36-36 55-5-9-67 31 16-22-33 21zm646-59 79-62 24 22 22-9 37 50-41-33-17 12-24-23-11 14 1-12z"/>
+  <path class="ice" d="m106 377 95-57 30-49 49-21 10-18 30 6 62-58 22-3 82-111 39 35 40 21 37 66 26 8 59 85 28 13 52 54 39 59-601 27Z"/>
+  <path class="light" d="m138 370 63-50 30-49 49-21 10-18 30 6 62-58 22-3 82-111-13 93-34 62-31 58-163 104Z"/>
+  <path class="snow" d="m198 324 33-53 49-21 10-18 30 6 62-58 22-3 82-111-38 83-1-23-35 74 2-14-53 49 14-27-51 48-22 4-50 48 24-36-26 10zm126-42 74-64-12 23 32-24-23 31-39 12z"/>
+  <path class="rock" d="m486 66 39 35 40 21 37 66 26 8 59 85 28 13 52 54 39 59-223-68-71-97-36-33 13-57-7 15 13-52Z"/>
+  <path class="slate" d="m500 116 25-15 40 21 37 66 26 8 59 85-38-24-33-42 12 34-64-58-1-23-34-22 36 79-34-28zm20 112 68 51-6-21 93 81-72-30 13 25z"/>
+  <path class="ice" d="m486 66 39 35 40 21 37 66 26 8 59 85-48-58-25-9-19-25-19-11-25-42-13 1-28-27 11 28-21-23zm-36 90-29 53 8-3-44 72 6-19-58 55 72-51 57-85 14-50Z"/>
+  <path class="snow" d="m486 66 39 35 40 21-24-5 17 18-41-27-8 4zm29 84 15 22 8 2 29 54-30-38zm55 43 50 57-19-9 19 34-24-29zM447 231l29-42 6 11 34 37-30-16-43 45 17-29-30 17Z"/>
+  <path class="slate" d="m157 386 125-83 5-12 55-29-27 27 23-9-39 45 74-32-26 34-54 44zm201-103 34-33-16 25-2 11-38 25z"/>
+  <path class="rock" d="m526 368 100-62 29-5 61-66 9 2 59-69 22 25 21 8 56 70 57 16 45 52-17 92Z"/>
+  <path class="ice" d="m537 369 89-63 29-5 61-66 9 2 59-69-23 75 7-4-47 71 20-15-36 56z"/>
+  <path class="light" d="m616 317 39-16 61-66 9 2 59-69-46 78 4-18-25 38-7-4-22 34-12-1z"/>
+  <path class="snow" d="m784 168 22 25 21 8 56 70-61-57 8 24-31-38-21 27 10-30-31 23z"/>
+  <!-- Each valley has its own depth and tree line -->
+  <path class="far" d="M26 375 95 350l39 7 106-34 56 4 107-50 25 6 32-15 39 20 72 13 27 22 64 25 210 15v78H49z"/>
+  <path class="ice" d="m278 352 127-61 21 2 34-25-23 42-63 8-17 16z"/>
+  <path class="fir" d="M953 309 879 281l-86 46-61 3-44 31-72 10-53 30-96 47h493Z"/>
+  <path class="pine" d="m940 302-26-5-67 44-54 10-133 73 263 6Z"/>
+  <path class="bank" d="m64 363 77-25 33 20 111-25 100 33 42-15 100 25 84 49H50Z"/>
+  <path class="fir" d="m26 350 70-22 56 12 49 36 45-9 70 25 133 45H35Z"/>
+  <g class="pine">
+    <use href="#wood" transform="translate(52 304) scale(.68)"/><use href="#wood" transform="translate(104 315) scale(.48)"/>
+    <use href="#wood" transform="translate(132 332) scale(.68)"/><use href="#wood" transform="translate(172 353) scale(.52)"/>
+    <use href="#wood" transform="translate(739 333) scale(.42)"/><use href="#wood" transform="translate(785 306) scale(.62)"/>
+    <use href="#wood" transform="translate(844 278) scale(.74)"/>
+  </g>
+  <path class="water" d="M41 415h893l-25 85-50 63-86 43-104 12 24 4-99 6-52 19H375l42-12-160-9 58-6-153-13 36-10-99-21 44-6-81-28 38-10-86-27 54-12-39-20 51-18z"/>
+  <path class="wave" d="m231 428 381-7 51 16-87 4 27 8-93 8 52 5-30 10 27 4-92 9 30 10-69 3 26-18-106-1 55-11-121-10 71-9-139-4Z"/>
+  <path class="deep" d="M45 428H406l13 6-57 6 37 4-126 7 36 5-114 9 52 6-104 2 65 9-122 7-40-22Z"/>
+  <!-- Village with steeple -->
+  <path class="bank" d="m205 391 79-4 91 9 90 26-213-1Z"/>
+  <use href="#home" transform="translate(268 411) scale(.7)"/><use href="#home" transform="translate(305 412) scale(.9)"/>
+  <path class="snow" d="M354 415v-44h14v44z"/><path class="pine" d="m351 373 10-38 10 38zm8 6h4v8h-4z"/>
+  <use href="#home" transform="translate(364 415) scale(.79)"/><use href="#home" transform="translate(412 420) scale(.54)"/>
+  <path class="pine" d="m33 360 44 9 56-6 108 38 39 8 122 9 38 9H48Z"/>
+  <path class="foam" d="M415 422h181v3H411zm-3 19h106l-12 3h-99zm130-8h62v2h-67zM292 520h123l-19 4H278zm91 79h231l-36 5H341z"/>
+  <g class="wave">
+    <use href="#ripples" x="189" y="486"/><use href="#ripples" x="334" y="543"/>
+    <use href="#ripples" x="604" y="533"/><use href="#ripples" x="245" y="578"/>
+    <use href="#ripples" x="473" y="615"/><use href="#ripples" x="452" y="514"/>
+  </g>
+  <g class="foam"><use href="#ripples" x="525" y="489"/><use href="#ripples" x="444" y="567"/><use href="#ripples" x="169" y="552"/></g>
+  <!-- Sail and reflection -->
+  <path class="pine" d="M409 445h2v73h-2zM373 516h78l-14 10h-49z"/>
+  <path class="snow" d="m407 451-2 60-40-1zm8 19 28 40h-28z"/>
+  <path class="fir" d="M380 530h62l-11 4h-40z"/>
+  <path class="foam" d="M385 539h35l-6 4h-36zm14 10h28v2h-31zm-11 7h20l-6 2h-19z"/>
+  <!-- A train follows the bend of the shore. -->
+  <path class="deep" d="m555 441 365-23-21 109-104 48-109-4 42-6-125-12 112-4-98-10 132-15-66-7 17-8-81-7 33-12-94-11 83-7-124-21Z"/>
+  <path class="pine" d="m538 437 115-47 134-11 166-68 10 118-186 67-69-18-108-6-35-14Z"/>
+  <g transform="translate(587 411) rotate(-5)">
+    <use href="#bridge"/><use href="#bridge" x="77"/><use href="#bridge" x="154"/><use href="#bridge" x="231"/>
+    <path class="rock" d="M-16-6H315V2H-16Z"/>
+    <path class="slate" d="M4-52h3v46H4zm93-2h3v48h-3zm97 0h3v48h-3zm96 0h3v48h-3z"/>
+    <path d="M5-48q44 10 94 0 47 10 96 0 48 10 98 0" stroke="#344856" stroke-width="1.6" fill="none"/>
+    <g transform="translate(20 -33)">
+      <use href="#coach"/><use href="#coach" x="90"/><use href="#coach" x="180"/>
+      <path class="train" d="M1 0Q-6 0-13 15L-16 23H2z"/>
+      <path class="lamp" d="M-5 5-10 14H2V5Z"/>
+    </g>
+  </g>
+  <path class="pine" d="M524 439 571 413 612 444 638 452 682 451 715 456 782 441 806 430 876 401 901 343 962 316 952 390 918 452 873 485 778 511 661 491 696 484 600 477 546 460 579 457Z"/>
+  <path class="fir" d="m614 451 60-3 63 9 67-13 21 7-97 19zM708 482l83-9 55-25 30 12-29 22-70 11Z"/>
+  <g class="pine">
+    <use href="#wood" transform="translate(875 293) scale(1.1)"/><use href="#fir" transform="translate(936 212) scale(2.6)"/>
+    <use href="#fir" transform="translate(890 251) scale(2.3)"/><use href="#fir" transform="translate(853 306) scale(1.75)"/>
+    <use href="#wood" transform="translate(65 357) scale(1.7)"/>
+  </g>
+  <path class="pine" d="M34 405 154 389l69 71 58 15 33 20-151 3 64 8-95 15-95-10 42-10-47-17 36-26Z"/>
+  <path class="fir" d="M60 488 152 456l28 13 20 16 39 4-49 6-71-4-31 7z"/>
+  <g class="pine">
+    <use href="#fir" transform="translate(56 268) scale(2.9)"/><use href="#fir" transform="translate(120 317) scale(2.2)"/>
+    <use href="#fir" transform="translate(216 405) scale(.92)"/><use href="#fir" transform="translate(258 441) scale(.59)"/>
+  </g>
+  <path class="water" d="M154 611h111l-19 4h-72zm510-11h122l-30 5H627zm-363 48h71l-12 4h-84zm275-6h67l-10 4h-75z"/>
+</svg>

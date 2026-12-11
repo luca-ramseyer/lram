@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="kql" viewBox="0 0 480 224">
+    <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round">
+      <path d="M106 112h46q14 0 14-14V59q0-14 14-14h44m-118 67h118m-118 0h46q14 0 14 14v39q0 14 14 14h44M282 45h17q12 0 12 12v42q0 13 13 13h24m-66 0h66m-66 67h17q12 0 12-12v-42q0-13 13-13" opacity=".85"/>
+      <rect x="18" y="78" width="96" height="68" rx="10" fill="#18394b" stroke="currentColor"/>
+      <path stroke="#87dbcf" stroke-linecap="round" stroke-width="5" d="m40 100 14 12-14 12m24 0h23"/>
+      <g fill="#fffdf6" stroke="#315c68">
+        <rect x="205" y="21" width="76" height="48" rx="7"/>
+        <rect x="205" y="88" width="76" height="48" rx="7"/>
+        <rect x="205" y="155" width="76" height="48" rx="7"/>
+        <rect x="346" y="49" width="118" height="126" rx="8"/>
+      </g>
+      <path d="M219 38h45m-45 13h29m-29 54h45m-45 13h29m-29 54h45m-45 13h29" stroke="#528091" stroke-linecap="round" stroke-width="6"/>
+      <path fill="#315c68" stroke="none" d="M346 57a8 8 0 0 1 8-8h102a8 8 0 0 1 8 8v19H346Z"/>
+      <path d="M347 108h117m-117 34h117M385 76v99" stroke="#9ab2b8"/>
+      <path d="M362 91h9m-9 34h9m-9 33h9" stroke="#d32933" stroke-width="7" stroke-linecap="round"/>
+      <path stroke="#315c68" stroke-width="5" stroke-linecap="round" d="M402 91h37m-37 34h25m-25 33h43"/>
+    </g>
+    <g fill="#d32933"><circle cx="166" cy="112" r="5"/><circle cx="311" cy="112" r="5"/></g>
+  </symbol>
+  <symbol id="incident" viewBox="0 0 144 112">
+    <path fill="#315c68" d="M8 27q0-7 7-7h35l14 12h58q7 0 7 7v55H8Z"/>
+    <g transform="rotate(8 73 47)">
+      <rect x="36" y="9" width="76" height="76" rx="4" fill="#fff2d3" stroke="#7296a6" stroke-width="2"/>
+      <path d="M49 22h26m-26 10h47M49 42h38" stroke="#41697a" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path fill="#46aaa8" d="M8 49h128l-9 45q-1 6-7 6H24q-6 0-7-6Z"/>
+    <path d="M23 63h30" stroke="#fff2d3" stroke-width="6"/>
+    <circle cx="105" cy="80" r="24" fill="#173946"/>
+    <path d="m94 80 8 8 15-17" fill="none" stroke="#ffc487" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="inbox" viewBox="0 0 144 112">
+    <path fill="#338381" d="M13 40 60 6l47 34v56H13Z"/>
+    <path fill="#e7e5d6" d="M25 17h72v64H25z"/>
+    <path stroke="#608390" stroke-width="5" d="M35 30h48M35 42h35"/>
+    <path fill="#4bafb1" d="m13 40 47 36 47-36v56H13Z"/>
+    <path fill="#286373" d="m13 96 47-35 47 35Z"/>
+    <path stroke="#173946" stroke-width="11" stroke-linecap="round" d="m112 80 17 19"/>
+    <circle cx="98" cy="64" r="25" fill="#afdfdb" fill-opacity=".87" stroke="#173946" stroke-width="8"/>
+    <path d="M84 65q0-14 13-14" stroke="#fff" fill="none" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cats" viewBox="0 0 280 192">
+    <ellipse fill="#173946" opacity=".17" cx="143" cy="168" rx="118" ry="12"/>
+    <path fill="#ce753f" d="M93 148c-63 10-53-32-34-45C86 80 43 64 21 93 3 117 8 164 72 168l40-1z"/>
+    <path fill="#eb9e54" d="M146 92c14 20 23 44 20 73H60c-8-38 10-70 21-85z"/>
+    <path fill="#f6b767" d="m68 65 5-54 32 23c14-3 24-3 36 1l35-24-1 54c10 28-10 51-51 52-53 0-66-23-56-52z"/>
+    <path fill="#ba613a" d="m76 49 3-25 15 15zm76-10 17-14-1 24zm-40-6 6 23 7-25zm-12 2 7 15 2-17zm30-3 2 20 6-18z"/>
+    <path fill="#fff2d4" d="M88 87q0-12 17-12 9 0 17-13 7 13 14 13 18-1 18 14 2 14-18 25l9 45H88l15-49Q86 102 88 87z"/>
+    <path d="M95 68q5-6 10 0m33 0q6-6 11 0m-34 21q6 5 8-3 3 7 8 3" stroke="#283642" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path fill="#6c3831" d="M116 79h14l-7 8Z"/>
+    <path fill="#334f60" d="M165 149q-13-4-9-29l-1-35 23 14q14-4 28 1l24-14-3 34q6 18-7 25l-4 21h-60Z"/>
+    <path fill="#fffbeb" d="M168 132q19-1 23-15 7 15 20 15l-10 11 6 22h-31l7-22z"/>
+    <path fill="#a7564a" d="m186 132 10 0-5 5Z"/>
+    <g fill="#ffeab0"><ellipse cx="174" cy="122" rx="4" ry="5"/><ellipse cx="208" cy="122" rx="4" ry="5"/></g>
+    <path stroke="#334f60" stroke-linecap="round" stroke-width="13" fill="none" d="M213 159q44 6 38-25"/>
+    <path fill="#fff2d4" d="M74 167q1-18 16-18t15 18zm38 0q0-18 16-18t16 18z"/>
+  </symbol>
+  <symbol id="watch" viewBox="0 0 170 172">
+    <g transform="rotate(12 85 86)">
+      <rect fill="#719599" x="52" y="3" width="66" height="166" rx="13"/>
+      <path stroke="#356577" stroke-width="6" d="M53 17h64M53 27h64M53 145h64M53 155h64"/>
+      <rect x="128" y="62" width="13" height="22" rx="5" fill="#94a6ab"/>
+      <rect x="34" y="30" width="102" height="112" rx="27" fill="#425f78"/>
+      <rect x="40" y="35" width="90" height="100" rx="23" fill="#142d39"/>
+      <g fill="none" stroke-linecap="round" stroke-width="7">
+        <path stroke="#ff9166" d="M85 53a32 32 0 1 1-31 24"/>
+        <path stroke="#ffc487" d="M85 64a21 21 0 1 1-21 21"/>
+        <path stroke="#66d9c2" d="M85 75a10 10 0 1 1-8 16"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
