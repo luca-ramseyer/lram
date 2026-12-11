@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="320" viewBox="0 0 864 320">
+  <title>Swimming in the Aare at Münsingen</title>
+  <style>
+    .air{fill:#ffead0}.sun{fill:#ffb779}.cloud{fill:#fff1d3}.light{fill:#ffdfaa}
+    .ridge{fill:#93aeb7}.rock{fill:#577b8b}.ice{fill:#fff6e1}.hill{fill:#759d91}
+    .leaf{fill:#91b590}.fir{fill:#357478}.wood{fill:#205764}.pine{fill:#163f45}
+    .water{fill:#46a9a6}.deep{fill:#216777}.ripple{fill:#ace1c9}.foam{fill:#fff6e1}
+    .bank{fill:#d9b797}.cap{color:#d32933}.night{display:none}
+    @media(prefers-color-scheme:dark){
+      .night{display:inline}.air{fill:#293a4c}.sun{fill:#fff2cb}.cloud{fill:#405b80}.light{fill:#abd6e9}
+      .ridge{fill:#405b80}.rock{fill:#283c58}.ice{fill:#99b8d7}.hill{fill:#345873}
+      .leaf{fill:#416772}.fir{fill:#214254}.wood{fill:#193445}.pine{fill:#0d2632}
+      .water{fill:#275775}.deep{fill:#122e41}.ripple{fill:#4d829c}.foam{fill:#abd6e9}
+      .bank{fill:#6b899d}.cap{color:#ee5553}
+    }
+  </style>
+  <defs>
+    <g id="poplar">
+      <path d="M-2 0v-27q-21-10-13-44 1-28 15-47 11 14 14 46 8 38-12 45V0z"/>
+      <path class="leaf" d="M-13-46q-5-48 13-72l-4 43-6-12 5 29z"/>
+    </g>
+    <g id="willow">
+      <path d="M-3 0v-32l-16-17 3-3 14 12 2-32h3l2 29 18-19 3 2-21 30V0z"/>
+      <path d="M-39-32q-5-27 9-38-1-19 17-23 24-24 44 15 16 3 14 41l-8-11-3 17-8-19-6 8-8-10-12 9-12-8-9 15-5-15z"/>
+      <path class="leaf" d="M-39-32q-5-27 9-38-1-19 17-23 19-20 38 5-18-8-17 9-16-5-20 14l-3-12-10 18-2-6z"/>
+    </g>
+    <g id="grove">
+      <use href="#willow" transform="translate(20 0) scale(.56)"/>
+      <use href="#poplar" x="51"/><use href="#poplar" transform="translate(71 0) scale(.78)"/>
+      <use href="#willow" transform="translate(104 4) scale(.8)"/>
+      <use href="#willow" transform="translate(142 0) scale(.6)"/>
+    </g>
+    <g id="swimmer">
+      <path fill="#e59968" d="M-28 0q8-5 21-6l1-4q-6-11 3-16 12-5 14 6l1 4 4 4-4 1-2 6-6 1L8 0Z"/>
+      <path fill="currentColor" d="M-8-9q-10-18 5-21 14-3 16 10L3-19l-4 7-2-2-1 5Z"/>
+      <path class="foam" d="M-57 2h20l12-4 19 2 10-1 8 3 16-5 10 4 17 1-24 3-45-1-8 2z"/>
+      <path class="deep" d="M-31 8h41l-7 3h-25zm46-1h19l-8 2h-9z"/>
+    </g>
+  </defs>
+  <circle class="air" cx="497" cy="89" r="80"/>
+  <circle class="sun" cx="497" cy="89" r="62"/>
+  <path class="cloud" d="M337 63h49q9-13 32-8l12 6h30l12 4H320zm180-12 58-4q21-17 42-2l35 4-19 2zM240 89l38-4q14-14 33-5l17 6h24l21 3z"/>
+  <path class="night ice" d="m372 24 1 5 6 2-6 1-1 6-2-6-5-1 5-2zm-49 25h4v4h-4zm277-27h4v4h-4zm48 47h3v3h-3zm-365-8h3v3h-3z"/>
+  <path class="ridge" d="m165 139 65-29 22 5 38-19 20 6 19-7 35 18 17-6 36 7 68-32 14 4 57-31 28 22 11-3 31 24 33-11 45 34 33 38H165Z"/>
+  <path class="rock" d="m556 55 28 22 11-3 31 24 33-11 45 34-100 10-25-30-15 4 12 12-33-14zm-226 40 34 18 17-6 36 7-17 19z"/>
+  <path class="ice" d="m467 91 18-9 14 4 57-31-16 21 14-7-11 20-9-6-28 14 9-12-16 5-14-3zm89-36 28 22 11-3 19 17-20-10-13 4-5-10z"/>
+  <path class="hill" d="m68 144 62-65 50 5 34-6 139 46 38-6 64 16 62-17 49 1 123-48 111 69v39H68Z"/>
+  <path class="fir" d="M130 145q50-36 78-29t51 5q40-10 90 15 75-2 93 11 29-17 73-16 20-14 44-11l95-7 114 42-99 21H144Z"/>
+  <path class="water" d="M60 175q281-25 451-19l238 15 100 52-66 26-134 11 36 7-67 9-97 2 42 8-125 5 32 6-176 5-169-10 73-10-107-11-68-28z"/>
+  <path class="deep" d="m58 171 208-9 97 4-140 9 43 6-105 7 97 4-145 28 35 9-102 17zm726 48-80-9 41-1-113-16 44-3-74-15 31-3-144-14 220 2zM120 266l99 7-52 2zm461-1 129-19-73 16z"/>
+  <path class="light" d="m413 161 111-1-34 3-59 1zm35 6h74l-9 3h-73zm-19 9 89-2-23 5-55-1zm28 8h67l-10 3h-58zm16 8 29-1-8 3zm-35 9h48l-13 3h-49zm22 16 44-2-9 4h-50zm-44 24 36-3-11 5z"/>
+  <path class="ripple" d="m270 175 94-4-37 5zm-20 14 152-5-38 6zm10 12 83-6-19 6zm280-18 79 5-51-1zm-20 20 48-1 23 5zm-352 20 157-8-111 10zm-8 24 112-7-38 7zm43 19 113-5-22 5zm90 13 125-6-15 5zm216-22 116-6-40 7zm-62 25 59-4-14 5zm130-49 104-7 33 3zm-267 60 49-2-9 4z"/>
+  <g class="wood">
+    <use href="#grove" transform="translate(277 163) scale(.42)"/>
+    <use href="#grove" transform="translate(563 162) scale(.55)"/>
+    <use href="#grove" transform="translate(210 163) scale(.65)"/>
+    <use href="#grove" transform="translate(632 180) scale(.93)"/>
+  </g>
+  <path class="bank" d="m46 164 81-19 67 11 104 3 82 6-53 5-77-2-65 14-149 6zm508-3 153-9 73 33-12 21-72-18-44-16z"/>
+  <path class="wood" d="M43 114q55-30 87-7l70 14 57 24 105 17-108 1-74 12-141 5zm480 44 67-9 38-15 143 9 31 57-83-15-90-19z"/>
+  <g class="pine">
+    <use href="#grove" transform="translate(43 180) scale(1.3)"/>
+    <use href="#willow" transform="translate(59 202) scale(1.15)"/>
+    <use href="#willow" transform="translate(774 193) scale(1.5)"/>
+    <use href="#poplar" transform="translate(812 199) scale(1.2)"/>
+  </g>
+  <path class="pine" d="M6 196q38-38 96-27 29-19 94-4l61 5-45 10-53 4-34 11-94 15zm850 28-76-3-78-23-68-13 66-3 54-17 91 26z"/>
+  <path class="leaf" d="m54 178 45-4 24-13 48 4-45 4-17 10zm671 2 34-15 49 6-38-1z"/>
+  <path class="bank" d="m15 210 110-15 39-9 59 1-75 14 25 2-144 19z"/>
+  <path class="rock" d="m62 209 12-10 21-3 14 7zm47-9 11-11 25-2 8 7zm52-9 12-8 15 2 6 3z"/>
+  <use href="#swimmer" transform="translate(498 231) scale(-.83 .83)" color="#253c50"/>
+  <use href="#swimmer" transform="translate(376 251)" class="cap"/>
+  <path class="foam" d="m304 243 19-4-5 4zm98 12 16-4 24 2-13 3zm147-23 22-3-6 4zm-293 50 42-3-7 4zm350-36 57-9-10 6z"/>
+  <path class="pine" d="m849 206-46 7 7-20-21 23-26-17 9 21-28 4-12-10 2 13-41 6 48 1-66 12 128-1-23 8 49-9zM17 229l46 2-13-18 23 20 27-4-9 8 49 7-30 4 47 9-44 5-76-9z"/>
+</svg>

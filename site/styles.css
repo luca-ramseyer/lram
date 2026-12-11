@@ -39,7 +39,7 @@ article .links { margin-top: var(--s1); }
 .employer img { width: 40px; }
 .email { display: inline-block; margin-top: 24px; }
 #play-help { margin-top: 20px; font-size: 15px; color: var(--muted); }
-#play-help svg { vertical-align: middle; margin-inline-end: 8px; }
+.scene .icon { vertical-align: middle; margin-inline-end: 8px; }
 #audio-error:empty { display: none; }
 .piano { max-width: 520px; width: 100%; justify-self: center; }
 .keyboard:not([hidden]) {
@@ -138,6 +138,7 @@ article .links { margin-top: var(--s1); }
   line-height: var(--leading-tight);
 }
 #contact .links { margin-top: var(--s2); }
+#contact figcaption { max-width: 52ch; margin: var(--s2) auto 0; color: var(--muted); }
 
 @media (min-width: 48rem) {
   .group {
@@ -159,7 +160,7 @@ article .links { margin-top: var(--s1); }
   html { color-scheme: light; }
   body { background: white; color: black; font-size: 10pt; }
   .wrap { width: 100%; }
-  .site-head, .site-foot, .ridge, .skip-link, .links, .music, .workshop, .skills, .apps, .desk svg, #contact img { display: none; }
+  .site-head, .site-foot, .ridge, .skip-link, .links, .music, .workshop, .skills, .apps, .desk svg, #contact figure { display: none; }
   .desk, .tools, #contact, .tools article, .feature { display: block; padding: 8px 0; background: transparent; }
   .desk h2, .scene h2 { font-size: 16pt; }
   .feature h3 { font-size: 12pt; }
