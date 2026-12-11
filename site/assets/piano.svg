@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 176" width="560" height="176">
+  <title>Sheet music and a small potted plant on the piano</title>
+  <style>
+    .sky{fill:#e3edec}.hill{fill:#7b9fa6}.sun{fill:#ffd094}
+    @media(prefers-color-scheme:dark){.sky{fill:#31455e}.hill{fill:#223549}.sun{fill:#fff2cb}}
+  </style>
+  <path class="sky" d="M331 124V94a86 86 0 0 1 172 0v30z"/>
+  <circle class="sun" cx="442" cy="56" r="24"/>
+  <path class="hill" d="m334 121 44-53 23 13 23-9 34 21 22-22 23 23v30z"/>
+  <path fill="#315364" d="m364 118 47-29 31 13 30-8 31 19v14H369Z"/>
+  <path stroke="#173946" stroke-width="4" d="M416 8v119M336 74h161"/>
+  <path fill="#334f60" d="M18 113H542V176H18Z"/>
+  <path fill="#173645" d="M10 108H550V120H10Z"/>
+  <path fill="#4d7380" d="M28 131h504v34H28z"/>
+  <path fill="#172f40" d="M119 46h286l10 114H109Z"/>
+  <path fill="#ffeac4" d="M139 34q61-8 121 10v106q-39-16-131-9Z"/>
+  <path fill="#fff9df" d="M380 34q-61-8-120 10v106q39-16 131-9Z"/>
+  <g stroke="#c2a17d" fill="none" stroke-width="1.8">
+    <path id="staff" d="M148 63q57-4 102 6m-102 0q57-4 102 6m-102 0q57-4 102 6m-102 0q57-4 102 6m-102 0q57-4 102 6"/>
+    <use href="#staff" y="36"/><use href="#staff" transform="translate(520 0) scale(-1 1)"/><use href="#staff" transform="translate(520 36) scale(-1 1)"/>
+  </g>
+  <g fill="#344256">
+    <path id="phrase" d="M163 79v-22l21-2v19q0 7-8 5t5-8V60l-15 2v17q0 6-8 5t5-8zm40-3V57h3v19q0 5-7 4t4-7zm30 7V65h3v18q0 6-7 5t4-7z"/>
+    <use href="#phrase" x="125" y="-1"/><use href="#phrase" x="8" y="33"/><use href="#phrase" x="133" y="31"/>
+  </g>
+  <path fill="#ffc487" d="M101 151h323v7H101Z"/>
+  <path d="M63 78 53 37m14 40 13-42M66 80 34 54" fill="none" stroke="#26746e" stroke-width="4"/>
+  <path fill="#36827c" d="M60 62Q24 34 45 8q24 11 15 54zm9-5q-4-34 30-36 2 26-30 36zM52 71Q16 73 11 42q33-3 41 29Z"/>
+  <path fill="#e47d4e" d="M34 70h60l-9 38H43z"/><path fill="#ffbb78" d="M31 66h66v10H31z"/>
+</svg>

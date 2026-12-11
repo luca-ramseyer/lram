@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="36" viewBox="0 0 64 36">
+  <style>@media (prefers-color-scheme: dark) { #letters { fill: #FAFAF8 } }</style>
+  <path id="letters" fill="#191C1E" fill-rule="evenodd" d="M0 5h7v24h13v7H0zm22 0h13c7 0 11.5 4 11.5 10.5 0 4.5-2.3 7.8-6.1 9.4L48 36h-8.4l-6.5-10H29v10h-7zm7 6v9h5.8c3 0 4.7-1.8 4.7-4.5S37.8 11 34.8 11z"/>
+  <g transform="translate(50 0) scale(.14)">
+    <rect width="100" height="100" rx="10" fill="#C52432"/>
+    <path fill="#FAFAF8" d="M39.25 19h21.5v20.25H81v21.5H60.75V81h-21.5V60.75H19v-21.5h20.25z"/>
+  </g>
+</svg>
