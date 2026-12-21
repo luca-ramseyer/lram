@@ -27,7 +27,19 @@ try {
   await page.click('a[href="#experience"]');
   assert.equal(await page.$eval('#chapters', menu => menu.hidden), true);
   await page.waitForSelector('#chapters a[href="#experience"][aria-current="location"]');
-  console.log('Workspace filters and mobile navigation passed.');
+  await page.setViewport({ width: 1280, height: 880 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const menu = await page.$('#chapters');
+  const art = await page.$('.ridge');
+  const panorama = await art.boundingBox();
+  assert.equal(panorama.width, 1280);
+  assert((await menu.boundingBox()).y >= panorama.y + panorama.height);
+  await page.click('#chapters a[href="#apps"]');
+  await page.waitForSelector('#chapters a[href="#apps"][aria-current="location"]');
+  const position = await menu.boundingBox();
+  assert(position.y >= 0 && position.y + position.height <= 880);
+  assert(position.x > 1280 * .75);
+  console.log('Workspace filters, mobile navigation and desktop section index passed.');
 } finally {
   await browser.close();
 }
