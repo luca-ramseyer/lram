@@ -9,9 +9,9 @@ async function check(browser) {
   page.on('pageerror', error => errors.push(error.message))
   page.on('requestfailed', request => errors.push([request.url(), request.failure()]))
   await page.goto(pathToFileURL(__dirname+'/book/index.html').href)
-  const pages = await page.locator('.gallery').nth(1).locator('article a').evaluateAll(links => links.map(a=>a.href))
-  const sidebarPages = await page.locator('.gallery').first().locator('article a').evaluateAll(links=>links.map(a=>a.href))
-  assert.equal(sidebarPages.length,8)
+  const pages = await page.locator('#third + .gallery').locator('article a').evaluateAll(links => links.map(a=>a.href))
+  const sidebarPages = await page.locator('.gallery').locator('article a').evaluateAll(links=>links.slice(0,28).map(a=>a.href))
+  assert.equal(sidebarPages.length,28)
   for (const url of sidebarPages) {
     await page.goto(url)
     await page.evaluate(async()=>{

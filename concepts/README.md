@@ -23,3 +23,7 @@ After building, run `node concepts/check.cjs` with Playwright available to Node 
 ## Sidebar studies 31–34
 
 Use side.mjs, side.css and side.js with d31 through d34. The navigation changes to a Sections menu below 52rem. Shelf also references Spindle.svg and Confluence.svg. The checks cover all eight section links and the current location indicator on desktop and mobile.
+
+## Passage variations 35–44
+
+The ten Alpine prints and colour palettes live in passage.mjs. Use side.css and side.js with both body classes, for example `passage d35`. Each footer links to Passage and the next variation. Keep the 1000 × 440 artwork intact for wide layouts. Belvedere and Larch use a portrait crop on desktop. The brand guides include downloadable vector artwork and profile assets.
