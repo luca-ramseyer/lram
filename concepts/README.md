@@ -1,0 +1,13 @@
+# Portfolio studies
+
+Run `node concepts/build.mjs` from the repository root and open `concepts/book/index.html` in a browser. The book works offline. To share it, zip the entire book folder. Cloudflare serves only the existing site directory.
+
+Each gallery entry opens a complete portfolio. Use the footer to return or open the matching guide. Print the portfolio for the existing compact CV. View the guide on screen for the colour specifications.
+
+## Reuse
+
+Start with the chosen CSS file, LR SVG and artwork SVG linked from its guide. Load the supplied fonts/fonts.css alongside the CSS and keep the font licence with redistributed files. The artwork has a transparent background and assumes the matching paper colour. The portfolio uses the existing base and component styles followed by the chosen token file and layout.css. Keep the matching d1 through d10 class on the body.
+
+Edit designs.mjs for the palette and editorial direction, art.mjs for the original illustrations and layout.css for responsive layouts. The builder reads current portfolio content directly from site/index.html. Refresh previews after design changes with 1280 × 800 screenshots at the top of each portfolio, named after the design in previews, then rebuild.
+
+Before publishing a choice, remove the comparison footer links, update social images and favicons, and check the production metadata. The studies use fixed colour schemes to make comparisons consistent.

@@ -1,0 +1,96 @@
+import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import assert from 'node:assert/strict'
+import designs from './designs.mjs'
+import { artwork } from './art.mjs'
+
+process.chdir(fileURLToPath(new URL('.',import.meta.url)))
+const read = path => readFileSync(path,'utf8')
+const site = file => read('../site/'+file)
+mkdirSync('book',{recursive:true})
+const write = (file,data) => writeFileSync('book/'+file,data)
+for (const item of ['fonts','assets','tokens','base.css','styles.css','piano.js'])
+  cpSync('../site/'+item,'book/'+item,{recursive:true})
+cpSync('previews','book/previews',{recursive:true})
+cpSync('layout.css','book/layout.css')
+const sprites = ['icons','projects'].map(name=>site('assets/'+name+'.svg')
+  .replace('<svg ','<svg aria-hidden="true" style="position:absolute;width:0;height:0" ')).join('')
+const page = (title,body,css='') => `<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Luca Ramseyer</title>
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="book.css">${css}
+<body><main class="wrap">${body}</main></body></html>`
+cpSync('book.css','book/book.css')
+const luminance = hex => hex.slice(1).match(/../g).reduce((sum,s,i)=>{
+  const n=parseInt(s,16)/255
+  return sum+[.2126,.7152,.0722][i]*(n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
+},.05)
+assert.equal(designs.length,10)
+const gallery = designs.map(([name,b,f,a,font,r,direction,use,sample],index)=>{
+ const id=index+1
+ const label=String(id).padStart(2,'0')+' / '+name
+ const [paper,ink,accent]=[b,f,a].map(v=>'#'+v)
+ const dark=luminance(paper)<luminance(ink)
+ const contrast=c=>Math.max(luminance(c)/luminance(paper),luminance(paper)/luminance(c))
+ assert(contrast(accent)>=4.5 && contrast(ink)>=7,name)
+ const art=artwork(id,paper,ink,accent)
+ const logo=site('assets/monogram.svg').replace(/<style>.*<\/style>/,'')
+   .replace('#191C1E',ink).replace('#C52432',accent).replace('#FAFAF8',paper)
+ write(name+'.svg',art)
+ write(name+'-LR.svg',logo)
+ const tokens=`@media screen {
+ :root {
+  color-scheme: ${dark?'dark':'light'};
+  --paper:${paper};
+  --ink:${ink};
+  --accent:${accent};
+  --sans:'Schibsted Grotesk',Arial,sans-serif;
+  --display:${font};
+  --weight:${font.includes('sans')?600:400};
+  --radius-ui:${r}px;
+  --radius-panel:${r}px;
+  --body:var(--ink);
+  --surface:var(--paper);
+  --red:var(--accent);
+  --red-deep:var(--accent);
+  --pine:var(--ink);
+  --stone:var(--ink);
+  --muted:color-mix(in srgb,var(--ink) 80%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 24%,var(--paper));
+  --mist:color-mix(in srgb,var(--ink) 7%,var(--paper));
+  --well:var(--mist);
+ }
+}`
+ write(name+'.css',tokens)
+ const css=`<link rel="stylesheet" href="${name}.css">`
+ const portfolio=site('index.html').replace('</head>',css+'<link rel="stylesheet" href="layout.css"></head>')
+   .replace('<body id="top">',`<body id="top" class="d${id}">${sprites}`)
+   .replaceAll(/assets\/(icons|projects)\.svg#/g,'#')
+   .replace('./assets/monogram.svg',name+'-LR.svg')
+   .replace(/<img src="\.\/assets\/alps.svg"[^>]*>/,art)
+   .replace('<title>',`<title>${name} · `)
+   .replace('<a href="#top">Back',`<a href="index.html">All designs</a><a href="${name}-guide.html">Brand guide</a><a href="#top">Back`)
+ assert(portfolio.includes(art)&&portfolio.includes(sprites)&&portfolio.includes('id="music"'))
+ write(name+'.html',portfolio)
+ const swatches=['Paper','Ink','Accent'].map((role,i)=>{
+   const color=[paper,ink,accent][i]
+   return `<div style="background:${color};color:${i?paper:ink}">${role}<br>${color}</div>`
+ }).join('')
+ write(name+'-guide.html',page(name+' guide',`
+ <nav><a href="index.html">All designs</a><a href="${name}.html">Open portfolio</a></nav>
+ <div class="cover"><div><img width="80" height="45" src="${name}-LR.svg" alt="LR"><h1>${name}</h1><p>${direction}</p></div>${art}</div>
+ <section><h2>Colour</h2><div><div class="swatches">${swatches}</div>
+ <p>Use paper for the canvas and ink for reading. Keep accent for the focal detail, focus rings and primary actions. Ink and accent reach ${contrast(ink).toFixed(1)} and ${contrast(accent).toFixed(1)} to one against paper. Use paper lettering on accent.</p></div></section>
+ <section><h2>Signature</h2><div><img src="${name}-LR.svg" width="128" height="72" alt="LR monogram with Swiss cross">
+ <p>Keep the LR and cross together. Leave one cross width clear on every side. Minimum width 44 px or 12 mm. Use the original proportions on plain paper. For a square avatar, centre it at 64% width. Keep artwork separate.</p></div></section>
+ <section><h2>Typography</h2><div><h3>${sample}</h3><p>${font.split(',')[0].replace('var(--sans)','Schibsted Grotesk')} for titles. Use 48–96 px on covers and 32 px for section headings. Set Schibsted Grotesk body text at 16/24 and captions at 14/20. Keep paragraphs below 64 characters per line.</p></div></section>
+ <section><h2>Layout and controls</h2><div><a class="btn btn-primary" href="mailto:luca@raml.ch">Email me</a>
+ <p>Use a 4 px unit. Space related items by 8 or 16 px and sections by 48 or 64 px. Use 20 px mobile margins and a 1168 px desktop maximum. Controls are 48 px tall with ${r} px corners. Underline text links and outline keyboard focus by 3 px. Keep colour changes under 200 ms and respect reduced motion.</p></div></section>
+ <section><h2>Voice</h2><p>Write in the first person. Start with the task, explain what changed and name the tool. Use Swiss place names and British spelling. Spell out security operations centre for a general audience. Keep client names and incident data out of examples.</p></section>
+ <section><h2>Applications</h2><div><p>${use}</p>
+ <div class="banner"><div><strong>Luca Ramseyer</strong><br>Cyber Defense Analyst · Bern</div>${art}</div>
+ <p>For a 1500 × 500 profile header, keep the name inside the central two thirds and the lower left free for the avatar. On slides, use one illustration per cover and a single claim per slide. For A4, use 20 mm margins, black body text at 11 pt and a 24 pt title. Sign email with name, role and luca@raml.ch in plain text.</p></div></section>
+ <nav><a download href="${name}.css">CSS tokens</a><a download href="${name}-LR.svg">LR logo</a><a download href="${name}.svg">Vector artwork</a><a href="fonts/OFL-SchibstedGrotesk.txt">Font licence</a></nav>`,css))
+ return `<article><a href="${name}.html"><img width="1280" height="800" loading="lazy" src="previews/${name}.png" alt=""><h2>${label}</h2></a><p>${direction}</p><a href="${name}-guide.html">Brand guide</a></article>`
+}).join('')
+write('index.html',page('Portfolio studies',`<h1>Luca Ramseyer</h1><p>Ten portfolio studies. Open a design to explore the full site or choose its guide for assets and usage.</p><div class="gallery">${gallery}</div>`))
