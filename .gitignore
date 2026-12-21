@@ -6,3 +6,7 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+# Local portfolio study exports
+/concepts/book/
+/concepts/*.zip
