@@ -103,7 +103,7 @@ python3 -m http.server 4174 --bind 127.0.0.1 --directory ../brand
 (cd ../lram-pages && corepack pnpm build && corepack pnpm exec next start -H 127.0.0.1 -p 4175)
 ```
 
-The optional [piano check](check-piano.mjs) ran in a temporary directory with puppeteer-core 26.1.0 and `CHROME_PATH` pointing to Chrome for Testing. It checked no autoplay, touch targets, all 13 pitches, shortcut scope and Space activation. Audio output was muted.
+The optional piano check ran in a temporary directory with puppeteer-core 26.1.0 and `CHROME_PATH` pointing to Chrome for Testing. It checked no autoplay, touch targets, all 13 pitches, shortcut scope and Space activation. Audio output was muted.
 
 ## TODO(Luca)
 
@@ -118,3 +118,5 @@ Create a single wide landscape digital engraving illustration, 3:2, intended as 
 The final artwork was drawn directly in SVG. No output from this trial appears in the assets.
 
 </details>
+
+The current [portfolio check](check-portfolio.mjs) covers workspace filtering and mobile navigation.
