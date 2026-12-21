@@ -43,7 +43,7 @@ const gallery = [...designs,...edition,...finals,...side,...passage].map(([name,
  const art=(id>34?landscape:id>30?sideArt:id>20?printArt:id>10?engraving:artwork)(id,paper,ink,accent)
  const illustrated = id===32 || id>34
  const printFile = name+'.webp'
- const dimensions = name==='Ascension'?'width="1900" height="828"':'width="1902" height="827"'
+ const dimensions = ['Ascension','Passage'].includes(name)?'width="1900" height="828"':'width="1902" height="827"'
  let bannerArt = art
  if(illustrated){
    const data=readFileSync('prints/'+printFile)
