@@ -27,3 +27,7 @@ Use side.mjs, side.css and side.js with d31 through d34. The navigation changes 
 ## Passage variations 35–44
 
 The ten Alpine prints and colour palettes live in passage.mjs. Use side.css and side.js with both body classes, for example `passage d35`. Each footer links to Passage and the next variation. Keep the 1000 × 440 artwork intact for wide layouts. Belvedere and Larch use a portrait crop on desktop. The brand guides include downloadable vector artwork and profile assets.
+
+## Illustrated edition
+
+Passage and studies 35–44 use generated Alpine panoramas in prints/ (WebP). The portfolio, guide cover and self-contained profile banner use the same print. Retain the original SVG studies for the separate vector download. The scenes are artistic interpretations of the Swiss Alps.
