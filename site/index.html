@@ -3,7 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('theme')
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved
+    } catch { /* Storage may be blocked. Follow the system preference. */ }
+  </script>
   <title>Luca Ramseyer – Cyber Defense Analyst | Portfolio &amp; CV</title>
   <meta name="description" content="Luca Ramseyer is a Cyber Defense Analyst in Switzerland working across systems, cybersecurity and software. Portfolio, CV and projects like Raml KQL.">
   <meta name="robots" content="index,follow">
@@ -17,7 +23,6 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./assets/favicon-512.png" sizes="512x512" type="image/png">
   <link rel="apple-touch-icon" href="./assets/favicon-180.png">
-  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Luca Ramseyer">
   <meta property="og:locale" content="en_CH">
@@ -92,6 +97,14 @@
         <a href="#experience">Experience</a>
         <a href="#certifications">Education</a>
         <a href="#contact">Contact</a>
+        <label class="theme" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg>
+          <select aria-label="Colour theme" name="theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
       </nav>
     </div>
   </header>

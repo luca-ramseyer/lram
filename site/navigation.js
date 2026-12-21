@@ -62,3 +62,13 @@ function filterResults() {
 workspaces.addEventListener('change', filterResults)
 workspaces.hidden = false
 filterResults()
+
+const theme = document.querySelector('.theme select')
+theme.value = document.documentElement.dataset.theme || 'system'
+theme.parentElement.hidden = false
+theme.addEventListener('change', () => {
+  document.documentElement.dataset.theme = theme.value
+  try {
+    localStorage.setItem('theme', theme.value)
+  } catch { /* Keep the choice for this page when storage is blocked. */ }
+})

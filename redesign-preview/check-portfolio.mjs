@@ -39,7 +39,26 @@ try {
   const position = await menu.boundingBox();
   assert(position.y >= 0 && position.y + position.height <= 880);
   assert(position.x > 1280 * .75);
-  console.log('Workspace filters, mobile navigation and desktop section index passed.');
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const system = value => page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value }]);
+  await system('light');
+  const light = await background();
+  await page.select('.theme select', 'dark');
+  const dark = await background();
+  assert.notEqual(light, dark);
+  await page.reload();
+  assert.equal(await background(), dark);
+  await page.emulateMediaType('print');
+  assert.equal(await background(), light);
+  await page.emulateMediaType('screen');
+  await system('light');
+  await page.select('.theme select', 'system');
+  assert.equal(await background(), light);
+  await system('dark');
+  assert.equal(await background(), dark);
+  await page.select('.theme select', 'light');
+  assert.equal(await background(), light);
+  console.log('Workspace filters, navigation, theme preferences and print colours passed.');
 } finally {
   await browser.close();
 }

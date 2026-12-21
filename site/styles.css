@@ -1,24 +1,43 @@
 /* Keep the landscape in its original daylight palette. */
 :root {
-  --paper: #fff;
-  --ink: #1d3046;
-  --body: #374b5d;
-  --muted: #526278;
-  --stone: #8c9daa;
-  --line: #dfe6eb;
-  --red: #a73121;
+  --paper: light-dark(#fff, #101923);
+  --ink: light-dark(#1d3046, #f4f4ef);
+  --body: light-dark(#374b5d, #d0dae4);
+  --muted: light-dark(#526278, #adbdcf);
+  --stone: light-dark(#8c9daa, #8295aa);
+  --line: light-dark(#dfe6eb, #344454);
+  --red: light-dark(#a73121, #ff977b);
   --red-deep: var(--red);
-  --signal: #dc4227;
+  color-scheme: light dark;
   --sun: #a8dfef;
   --gold: #ffce91;
   --pine: var(--body);
   --surface: var(--paper);
-  --well: #f2f6f9;
+  --well: light-dark(#f2f6f9, #172432);
   --radius-ui: 9px;
   --serif: Fraunces, Georgia, serif;
   --panorama: min(43.58vw, 53vh);
   --gutter: max(clamp(20px, 5vw, 84px), env(safe-area-inset-left), env(safe-area-inset-right));
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.theme:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.theme .icon { width: 16px; }
+.theme select {
+  min-height: 44px;
+  font: 500 15px var(--sans);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.theme:hover { color: var(--ink); }
 .site-head button, #print-cv {
   border: none;
   padding: 0;
@@ -59,7 +78,7 @@
     object-position: 50% 32%;
   }
   .lead { font-size: clamp(17px, 1.65cqw, 21px); max-width: 54ch; line-height: 1.55; }
-  .intro .btn:hover { background: #335677; }
+  .intro .btn:hover { background: light-dark(#335677, #c6deef); }
   h2 { font: 450 clamp(34px, 4.4cqw, 54px)/1.1 var(--serif); letter-spacing: -.045em; }
   h3 { font: 600 clamp(22px, 2.4cqw, 30px)/1.2 var(--sans); }
   .tools, .feature, .pair, .desk, .apps { display: grid; gap: clamp(28px, 4cqw, 56px); }
@@ -78,7 +97,7 @@
   .query label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-right: 10px; cursor: pointer; }
   .query input { accent-color: var(--sun); margin: 0; width: 18px; height: 18px; }
   .query output { display: block; font-size: 14px; color: var(--sun); margin-top: 16px; }
-  .query { padding: clamp(12px, 2vw, 32px); background: var(--ink); color: var(--paper); }
+  .query { padding: clamp(12px, 2vw, 32px); background: light-dark(#1d3046, #0b131d); color: white; }
   .query figcaption { font-weight: 500; }
   .query code { display: block; color: var(--gold); margin-block: 24px; }
   .query table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
@@ -98,6 +117,7 @@
     background: transparent;
   }
   .site-head .wrap { width: 100%; }
+  .group h2 { font-size: min(3.45cqw, 48px); }
   .site-head .wordmark { display: none; }
   #chapters { padding-left: 2.4vw; border-left: 1px solid var(--line); }
   #chapters a { min-height: 36px; }
@@ -188,6 +208,7 @@
 
 @page { margin: 14mm 16mm; }
 @media print {
+  :root, :root[data-theme] { color-scheme: light; }
   body { color: var(--ink); background: white; font-size: 10pt; line-height: 1.35; }
   .wrap { width: 100%; }
   .site-head, .site-foot, .ridge, .skip-link, .links, .skills,
