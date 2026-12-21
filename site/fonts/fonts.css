@@ -24,9 +24,3 @@
   font-weight: 100 900;
   src: url(./fraunces.woff2) format('woff2');
 }
-
-@font-face {
-  font-family: Anton;
-  font-display: swap;
-  src: url(./anton.woff2) format('woff2');
-}

@@ -9,7 +9,7 @@
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://lram.ch/">
   <link rel="preload" href="./fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts/fonts.css">
   <link rel="stylesheet" href="./tokens/tokens.css">
   <link rel="stylesheet" href="./base.css">
@@ -17,7 +17,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./assets/favicon-512.png" sizes="512x512" type="image/png">
   <link rel="apple-touch-icon" href="./assets/favicon-180.png">
-  <meta name="theme-color" content="#112f38">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Luca Ramseyer">
   <meta property="og:locale" content="en_CH">
@@ -86,14 +86,12 @@
       </a>
       <button type="button" hidden aria-expanded="false" aria-controls="chapters">Sections</button>
       <nav id="chapters" aria-label="Portfolio sections">
-        <a href="#about">Overview</a>
-        <a href="#work">Security</a>
-        <a href="#apps">Apps</a>
-        <a href="#bench">Workshop</a>
-        <a href="#music">Piano</a>
-        <a href="#experience">Experience</a>
-        <a href="#certifications">Education</a>
-        <a href="#contact">Contact</a>
+        <a href="#about"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Overview</a>
+        <a href="#work"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 6v5q0 7 8.5 11 8.5-4 8.5-11V6ZM8.5 12l2.5 2.5 5-5"/></svg>Security</a>
+        <a href="#apps"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg>Apps</a>
+        <a href="#experience"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3ZM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg>Experience</a>
+        <a href="#certifications"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 12 4l10 5-10 5ZM6 11v6q6 4 12 0v-6M22 9v7"/></svg>Education</a>
+        <a href="#contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2ZM2 6l10 8 10-8"/></svg>Contact</a>
       </nav>
       <div class="station">
         <svg class="clock" viewBox="-32 -32 64 64" aria-hidden="true" hidden>
@@ -112,7 +110,7 @@
     <section class="intro" id="about" aria-labelledby="name">
       <h1 class="display" id="name" translate="no">Luca Ramseyer</h1>
       <img class="ridge" src="assets/passage.webp" width="1900" height="828" fetchpriority="high" alt="A red cable car above a sunlit valley in the Swiss Alps.">
-      <p class="lead" id="focus">I’m a Cyber Defense Analyst in Bern. I write detections for Microsoft Sentinel and build tools for analysts, including <a href="#raml-kql" translate="no">Raml KQL</a>.</p>
+      <p class="lead" id="focus">I’m a Cyber Defense Analyst in Bern. I investigate incidents, write detections for Microsoft Sentinel and build tools like <a href="#raml-kql" translate="no">Raml KQL</a>.</p>
       <div class="links">
         <a class="btn btn-primary" href="mailto:luca@raml.ch">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
@@ -175,46 +173,23 @@
     </section>
 
     <section class="apps" id="apps" aria-labelledby="apps-title">
-      <h2 id="apps-title">Apps I build after work</h2>
+      <h2 id="apps-title">Mobile apps</h2>
       <div class="pair">
         <article class="cats">
           <img src="assets/cats.webp" width="1200" height="600" alt="" loading="lazy">
           <div>
             <h3 translate="no">CatKai Breeder</h3>
-            <p>What colour could the kittens be? I built CatKai to help breeders work that out from the parents’ coats. It also keeps track of cats, litters and vaccinations on iOS and Android.</p>
+            <p>CatKai predicts possible kitten coat colours from the parents’ coats. It also keeps track of cats, litters and vaccinations on iOS and Android.</p>
           </div>
         </article>
         <article class="health">
           <img src="assets/health.webp" width="1200" height="600" alt="" loading="lazy">
           <div>
             <h3 translate="no">Lram Health</h3>
-            <p>I keep a regular gym routine. My app logs strength sessions on Apple Watch and tracks sleep, recovery and strain. Health data stays on the iPhone.</p>
+            <p>Lram Health logs strength sessions on Apple Watch and tracks sleep, recovery and strain. Health data stays on the iPhone.</p>
             <div class="links"><a href="https://apps.apple.com/app/id6791071978">View on the App Store</a></div>
           </div>
         </article>
-      </div>
-      <p class="side-note">I also work on <span translate="no">Lram Cockpit</span>. For a smaller puzzle, I do <a href="https://github.com/luca-ramseyer/advent-of-code">Advent of Code</a> in Python and TypeScript.</p>
-    </section>
-
-    <section class="scene workshop" id="bench">
-      <div>
-        <h2>At the workbench</h2>
-        <p>Most of my prints start with something broken or a project that needs a case. I design the parts in CAD and render them in <span translate="no">Blender</span>.</p>
-        <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12m-9-5 9 5 9-5M7.5 4.5l9 5v5"/></svg>My first printer was a <span translate="no">Bambu&nbsp;Lab A1&nbsp;mini</span>. These days I use a <span translate="no">Bambu&nbsp;Lab P2S</span>.</p>
-      </div>
-      <img src="assets/workshop.webp" width="1200" height="600" loading="lazy" alt="A red printed enclosure and calipers on a workbench.">
-    </section>
-
-    <section class="scene music" id="music">
-      <div>
-        <h2>At the piano</h2>
-        <p>I’ve played piano on and off for about 13&nbsp;years. I love playing film themes and quiet, sad-ish music like <span translate="no">Gibran&nbsp;Alcocer’s “Idea”</span> pieces.</p>
-        <p id="play-help" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16V5l11-3v11M9 9l11-3"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="14" rx="3" ry="2.5"/></svg>Tap a key to play. With a piano key in focus, use A S D F G H J K for the white keys.</p>
-        <p id="audio-error" role="status"></p>
-      </div>
-      <div class="piano">
-        <img src="assets/piano.webp" alt="" loading="lazy" width="1200" height="400">
-        <div class="keyboard" role="group" aria-label="Piano" aria-describedby="play-help" hidden></div>
       </div>
     </section>
 
@@ -268,20 +243,16 @@
       </div>
     </section>
 
-    <section class="scene" id="contact">
+    <section id="contact">
       <div>
         <h2>Contact</h2>
-        <p>Send me a KQL question, a project idea or your favourite route through the Swiss mountains.</p>
+        <p>Have a question about my work or an idea for a project?</p>
         <a class="email" href="mailto:luca@raml.ch" translate="no">luca@raml.ch</a>
         <div class="links">
           <a href="https://www.linkedin.com/in/luca-ramseyer/">LinkedIn</a>
           <a href="https://github.com/luca-ramseyer">GitHub</a>
         </div>
       </div>
-      <figure>
-        <img src="assets/river.webp" width="1200" height="600" loading="lazy" alt="Two swimmers in the Aare between tree-lined banks.">
-        <figcaption>My favourite stretch of the Aare is in <span translate="no">Münsingen</span>, between the <span lang="de" translate="no">Reithof</span> and the <span translate="no">Burger&nbsp;King</span> at the motorway services. That’s where we used to swim when I was a kid.</figcaption>
-      </figure>
     </section>
   </main>
   <footer class="site-foot">
@@ -291,6 +262,5 @@
     </div>
   </footer>
   <script src="./navigation.js"></script>
-  <script src="./piano.js"></script>
 </body>
 </html>
