@@ -44,3 +44,37 @@ addEventListener('load',markCurrent)
 const printCV = document.querySelector('#print-cv')
 printCV.hidden = false
 printCV.addEventListener('click', () => window.print())
+
+// Keep the station clock on Swiss local time, including daylight saving.
+const localTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit'
+})
+function updateClock() {
+  const now = new Date()
+  const time = localTime.format(now)
+  const [hour, minute] = time.split(':').map(Number)
+  document.querySelector('#hour').setAttribute('transform', 'rotate(' + (hour * 30 + minute / 2) + ')')
+  document.querySelector('#minute').setAttribute('transform', 'rotate(' + minute * 6 + ')')
+  document.querySelector('.station time').textContent = time
+  document.querySelector('.clock').removeAttribute('hidden')
+  setTimeout(updateClock, 60000 - now.getTime() % 60000)
+}
+updateClock()
+
+// Only filter the illustrative rows. No connection to a real workspace.
+const workspaces = document.querySelector('.query fieldset')
+const results = document.querySelector('.query tbody')
+function filterResults() {
+  const selected = Array.from(workspaces.querySelectorAll(':checked'), input => input.value)
+  let count = 0
+  for (const row of results.rows) {
+    row.hidden = !selected.includes(row.cells[1].textContent)
+    if (!row.hidden) count += Number(row.cells[3].textContent)
+  }
+  document.querySelector('.query output').textContent = selected.length
+    ? count + ' incidents across ' + selected.length + (selected.length === 1 ? ' workspace' : ' workspaces')
+    : 'Select a workspace to see results.'
+}
+workspaces.addEventListener('change', filterResults)
+workspaces.hidden = false
+filterResults()
