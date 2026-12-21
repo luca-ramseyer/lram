@@ -3,6 +3,7 @@ import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 import {edition,engraving,compose} from './edition.mjs'
 import {finals,printArt,candidate} from './finals.mjs'
+import {side,sideArt,withSidebar} from './side.mjs'
 import designs from './designs.mjs'
 import { artwork } from './art.mjs'
 
@@ -30,15 +31,15 @@ const luminance = hex => hex.slice(1).match(/../g).reduce((sum,s,i)=>{
   return sum+[.2126,.7152,.0722][i]*(n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
 },.05)
 assert.equal(finals.length,10)
-for(const file of ['finals.css','finals.js']) cpSync(file,'book/'+file)
-const gallery = [...designs,...edition,...finals].map(([name,b,f,a,font,r,direction,use,sample],index)=>{
+for(const file of ['finals.css','finals.js','side.css','side.js']) cpSync(file,'book/'+file)
+const gallery = [...designs,...edition,...finals,...side].map(([name,b,f,a,font,r,direction,use,sample],index)=>{
  const id=index+1
  const label=String(id).padStart(2,'0')+' / '+name
  const [paper,ink,accent]=[b,f,a].map(v=>'#'+v)
  const dark=luminance(paper)<luminance(ink)
  const contrast=c=>Math.max(luminance(c)/luminance(paper),luminance(paper)/luminance(c))
  assert(contrast(accent)>=4.5 && contrast(ink)>=7,name)
- const art=(id>20?printArt:id>10?engraving:artwork)(id,paper,ink,accent)
+ const art=(id>30?sideArt:id>20?printArt:id>10?engraving:artwork)(id,paper,ink,accent)
  const logo=site('assets/monogram.svg').replace(/<style>.*<\/style>/,'')
    .replace('#191C1E',ink).replace('#C52432',accent).replace('#FAFAF8',paper)
  write(name+'.svg',art)
@@ -89,7 +90,7 @@ const gallery = [...designs,...edition,...finals].map(([name,b,f,a,font,r,direct
    .replace('<title>',`<title>${name} · `)
    .replace('<a href="#top">Back',`<a href="index.html">All designs</a><a href="${name}-guide.html">Brand guide</a><a href="#top">Back`)
  if(id>10) {
-   portfolio=id>20?candidate(portfolio.replace('href="layout.css"','href="finals.css"'),id,name,art):compose(portfolio.replace('href="layout.css"','href="edition.css"'),id,name)
+   portfolio=id>30?withSidebar(portfolio,id,name):id>20?candidate(portfolio.replace('href="layout.css"','href="finals.css"'),id,name,art):compose(portfolio.replace('href="layout.css"','href="edition.css"'),id,name)
    for(const [,target] of portfolio.matchAll(/<a [^>]*href="#([^"]+)"/g)) assert(portfolio.includes(`id="${target}"`),name+target)
  }
  assert((id>10||portfolio.includes(art))&&portfolio.includes(sprites)&&portfolio.includes('id="music"'))
@@ -115,4 +116,4 @@ const gallery = [...designs,...edition,...finals].map(([name,b,f,a,font,r,direct
  <nav><a download href="${name}.css">CSS tokens</a><a download href="${name}-LR.svg">LR logo</a><a download href="${name}.svg">Vector artwork</a><a href="fonts/OFL-SchibstedGrotesk.txt">Body font licence</a>${id>10?`<a href="type/${file}.txt">Display licence</a><a download href="type/${file}.woff2">Display font</a>`: ''}</nav>`,css))
  return `<article><a href="${name}.html"><img width="1280" height="800" loading="lazy" src="previews/${name}.png" alt=""><h2>${label}</h2></a><p>${direction}</p><a href="${name}-guide.html">Brand guide</a></article>`
 })
-write('index.html',page('Portfolio studies',`<h1>Luca Ramseyer</h1><p>Studies 21–30. Open a design to explore the full site or choose its guide for assets and usage. <a href="#second">11–20</a> · <a href="#original">01–10</a></p><div class="gallery">${gallery.slice(20).join('')}</div><h2 id="second">Studies 11–20</h2><div class="gallery">${gallery.slice(10,20).join('')}</div><h2 id="original">First collection</h2><div class="gallery">${gallery.slice(0,10).join('')}</div>`))
+write('index.html',page('Portfolio studies',`<h1>Luca Ramseyer</h1><p>Sidebar studies 31–34. Open a design to explore the full site or choose its guide for assets and usage. <a href="#third">21–30</a> · <a href="#second">11–20</a> · <a href="#original">01–10</a></p><div class="gallery">${gallery.slice(30).join('')}</div><h2 id="third">Studies 21–30</h2><div class="gallery">${gallery.slice(20,30).join('')}</div><h2 id="second">Studies 11–20</h2><div class="gallery">${gallery.slice(10,20).join('')}</div><h2 id="original">First collection</h2><div class="gallery">${gallery.slice(0,10).join('')}</div>`))

@@ -28,5 +28,5 @@ section p:not(:first-child) { margin-top:20px; }
  .swatches { print-color-adjust:exact; }
 }
 article img { display:block; border:1px solid var(--line); }
-#original,#second { margin-top:80px; padding-top:32px; border-top:1px solid var(--line) }
+#original,#second,#third { margin-top:80px; padding-top:32px; border-top:1px solid var(--line) }
 .proof { margin-top:24px; border:1px solid var(--line) }

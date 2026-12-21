@@ -19,3 +19,7 @@ Studies 11–20 use edition.mjs for their compositions, artwork and palettes. Ea
 The third collection uses finals.mjs, finals.css and finals.js with body classes d21 through d30. Keep the shared piano script before finals.js. Imprint also uses the Spindle and Harmonic illustrations. Platform sets its clock to Bern time when opened. Frequency uses synthetic sample counts. The colour schemes, interaction examples and illustrations are design studies.
 
 After building, run `node concepts/check.cjs` with Playwright available to Node and Chromium installed. This checks the latest ten studies and their guides at seven widths, exercises the controls and verifies the experience section in print mode.
+
+## Sidebar studies 31–34
+
+Use side.mjs, side.css and side.js with d31 through d34. The navigation changes to a Sections menu below 52rem. Shelf also references Spindle.svg and Confluence.svg. The checks cover all eight section links and the current location indicator on desktop and mobile.
