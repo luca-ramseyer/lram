@@ -1,6 +1,6 @@
 /* Shared after tokens/tokens.css and fonts/fonts.css. */
 * { box-sizing: border-box; }
-html { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
 @media (pointer: fine) { html { overscroll-behavior: none; } }
 body {
   margin: 0;
@@ -42,7 +42,7 @@ a, button, input, select, textarea, summary, label {
 .skip-link {
   position: absolute;
   inset: 8px auto auto var(--gutter);
-  z-index: 1;
+  z-index: 3;
   padding: 12px 16px;
   background: var(--surface);
 }
@@ -115,39 +115,6 @@ a, button, input, select, textarea, summary, label {
   }
 }
 .btn:active { background: var(--red-deep); color: var(--paper); }
-.display {
-  font-size: clamp(3rem, 15vw, 5rem);
-  letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
-}
-.lead { font-size: clamp(1.125rem, 2vw, var(--text-lead)); line-height: 1.5; }
-.intro {
-  display: grid;
-  align-items: center;
-  gap: var(--s4);
-  padding-block: 40px;
-}
-.intro > div { min-width: 0; }
-.intro p { max-width: 42ch; margin-top: var(--s3); }
-.intro .links { margin-top: var(--s4); }
-.ridge { margin: 0; }
-.ridge img { display: block; width: 100%; }
-@media (min-width: 48rem) {
-  .site-head .wrap { min-height: 96px; }
-  .site-head a, .links a { font-size: 16px; }
-  .wordmark img { width: 60px; }
-  .intro { grid-template-columns: 45fr 55fr; padding-block: var(--s6) 80px; }
-  .display { font-size: min(8vw, var(--text-display)); }
-  .ridge { margin-inline: -2% -3%; }
-}
-@media (max-width: 23rem) {
-  .site-head .wrap { column-gap: 8px; }
-  .site-head nav { gap: 8px; }
-  .site-head a { font-size: 13px; }
-  .wordmark img { width: 44px; }
-  .intro .links { column-gap: 12px; }
-  .intro .btn { padding-inline: 12px; }
-}
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight; }
   .btn { border-color: ButtonText; }

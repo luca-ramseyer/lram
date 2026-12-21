@@ -17,8 +17,14 @@ try {
       return start.apply(this, args);
     };
   });
-  await page.goto('http://127.0.0.1:4173/');
+  await page.goto(new URL('../site/index.html', import.meta.url).href);
+  await page.click('.site-head button');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.$eval('#chapters', menu => menu.hidden), true);
+  await page.click('.site-head button');
   await page.click('a[href="#music"]');
+  assert.equal(await page.$eval('#chapters', menu => menu.hidden), true);
+  await page.waitForSelector('#chapters a[href="#music"][aria-current="location"]');
   assert.equal(await page.evaluate(() => window.played.length), 0);
 
   const keys = await page.$$('.keyboard button');
@@ -32,7 +38,7 @@ try {
   await keys[0].focus();
   await page.keyboard.type('awsedftgyhujk');
   await page.keyboard.press('Space');
-  await page.focus('a[href="#experience"]');
+  await page.focus('.site-head button');
   await page.keyboard.press('a');
 
   const notes = await page.evaluate(() => window.played);
